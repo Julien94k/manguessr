@@ -9,6 +9,9 @@
  * Les couleurs sont des variables : le mode sombre (classe `dark`) et l'univers
  * (`data-universe` sur <html>, pose par App.tsx) les redefinissent, les composants n'ont
  * donc qu'une classe par couleur.
+ *
+ * Contraste vise : au moins 4,5:1 pour le texte, dans les deux themes et les deux univers.
+ * En sombre, l'accent est vif : le texte pose dessus est une encre foncee.
  */
 /*
  * Les kanji des reperes de mode (画人歌終謎表) et du tampon (済), extraits de Dela Gothic One :
@@ -32,10 +35,10 @@
     --muted: 104 96 84;
     --shade: 24 20 16;
     --on-accent: 255 252 245;
-    --hit: 46 125 70;
+    --hit: 42 116 64;
     --miss: 214 205 188;
     --near: 232 178 38;
-    --accent: 223 62 40;
+    --accent: 190 45 28;
     --dots: 24 20 16;
   }
   :root[data-universe='manga'] {
@@ -47,15 +50,15 @@
     --ink: 238 231 216;
     --muted: 160 150 134;
     --shade: 0 0 0;
-    --on-accent: 255 252 245;
+    --on-accent: 22 20 17;
     --hit: 64 160 96;
     --miss: 64 58 51;
     --near: 214 164 36;
-    --accent: 240 88 62;
+    --accent: 242 98 72;
     --dots: 238 231 216;
   }
   :root.dark[data-universe='manga'] {
-    --accent: 96 132 255;
+    --accent: 104 140 255;
   }
 
   html {
@@ -112,7 +115,7 @@
   }
 
   .field {
-    @apply block w-full border-2 border-ink bg-sheet px-3 py-2.5 text-base text-ink placeholder:text-muted/70
+    @apply block w-full border-2 border-ink bg-sheet px-3 py-2.5 text-base text-ink placeholder:text-muted
       focus:shadow-hard-sm focus:outline-none disabled:cursor-not-allowed disabled:opacity-60;
   }
 

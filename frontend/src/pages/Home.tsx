@@ -41,6 +41,9 @@ const ContentsEntry: React.FC<{ mode: GameModeInfo; kind: PlayKind; progress: Da
 }) => {
   const total = mode.maxScore * mode.rounds;
   const status = kind === 'daily' ? progress?.status : undefined;
+  // Texte secondaire attenue sur un mode jouable ; un mode indisponible est deja tout en `muted`,
+  // une opacite de plus le rendrait illisible.
+  const faded = mode.playable ? 'opacity-70' : '';
 
   const body = (
     <>
@@ -49,7 +52,7 @@ const ContentsEntry: React.FC<{ mode: GameModeInfo; kind: PlayKind; progress: Da
       </span>
       <span className="min-w-0 flex-1">
         <span className="block font-display text-lg leading-tight sm:text-2xl">{mode.title}</span>
-        <span className="block truncate text-sm opacity-70">{mode.description}</span>
+        <span className={`block truncate text-sm ${faded}`}>{mode.description}</span>
       </span>
       <span className="flex-none text-right">
         {status === 'FINISHED' ? (
@@ -84,7 +87,7 @@ const ContentsEntry: React.FC<{ mode: GameModeInfo; kind: PlayKind; progress: Da
           {body}
         </Link>
       ) : (
-        <div className={`${row} opacity-40`} title="Catalogue insuffisant pour l'instant">
+        <div className={`${row} text-muted`} title="Catalogue insuffisant pour l'instant">
           {body}
         </div>
       )}
@@ -171,27 +174,25 @@ const Home: React.FC = () => {
           </div>
 
           {daily && (
-            <dl className="border-2 border-ink bg-paper">
-              <div className="border-b-2 border-ink px-4 py-3">
+            <dl className="grid grid-cols-2 border-2 border-ink bg-paper">
+              <div className="col-span-2 border-b-2 border-ink px-4 py-3">
                 <dt className="kicker">Votre score du jour</dt>
                 <dd className="font-display text-3xl tabular-nums">
                   {formatPoints(daily.totalScore)}
                   <span className="ml-1 font-sans text-sm font-medium text-muted">/ {formatPoints(dailyMax)}</span>
                 </dd>
               </div>
-              <div className="grid grid-cols-2">
-                <div className="border-r-2 border-ink px-4 py-3">
-                  <dt className="kicker">Série</dt>
-                  <dd className="font-display text-xl">
-                    {daily.currentStreak !== null ? `${daily.currentStreak} j` : '—'}
-                  </dd>
-                </div>
-                <div className="px-4 py-3">
-                  <dt className="kicker">Prochain n°</dt>
-                  <dd className="text-xl font-bold">
-                    <DailyCountdown key={daily.date} secondsUntilNext={daily.secondsUntilNext} onElapsed={loadDaily} />
-                  </dd>
-                </div>
+              <div className="border-r-2 border-ink px-4 py-3">
+                <dt className="kicker">Série</dt>
+                <dd className="font-display text-xl">
+                  {daily.currentStreak !== null ? `${daily.currentStreak} j` : '—'}
+                </dd>
+              </div>
+              <div className="px-4 py-3">
+                <dt className="kicker">Prochain n°</dt>
+                <dd className="text-xl font-bold">
+                  <DailyCountdown key={daily.date} secondsUntilNext={daily.secondsUntilNext} onElapsed={loadDaily} />
+                </dd>
               </div>
             </dl>
           )}

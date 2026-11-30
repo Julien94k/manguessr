@@ -75,7 +75,7 @@ const GuessForm: React.FC<GuessFormProps> = ({
       >
         <AnswerAutocomplete
           className="min-w-0 flex-1"
-          inputClassName="block w-full bg-transparent px-3 py-3 text-base text-ink placeholder:text-muted/70 focus:outline-none"
+          inputClassName="block w-full bg-transparent px-3 py-3 text-base text-ink placeholder:text-muted focus:outline-none"
           inputRef={inputRef}
           value={value}
           onChange={setValue}

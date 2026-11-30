@@ -107,3 +107,9 @@ Les métadonnées et les médias proviennent des API publiques
 [AniList](https://anilist.co), [MangaDex](https://mangadex.org) et
 [AnimeThemes](https://animethemes.moe). Ils restent la propriété de leurs ayants droit et ne
 sont pas inclus dans ce dépôt.
+
+## Licence
+
+Le code source est distribué sous licence MIT (voir [LICENSE](LICENSE)). Cette licence couvre le
+code seulement : les métadonnées, images, extraits audio et vidéos affichés par l'application
+n'en font pas partie (voir [Données](#données)).

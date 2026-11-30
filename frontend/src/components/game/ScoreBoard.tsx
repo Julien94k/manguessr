@@ -43,8 +43,9 @@ const ScoreBoard: React.FC<ScoreBoardProps> = ({ session, viewedOrdinal, onSelec
               >
                 <span className="font-display">{round.ordinal + 1}</span>
                 {DIFFICULTY_LABEL[round.difficulty]}
+                {/* Sur l'onglet consulte (fond encre), le signe garde la couleur du texte. */}
                 {STATUS_MARK[round.status] && (
-                  <span className={round.status === 'SOLVED' ? 'text-hit' : 'text-accent'}>
+                  <span className={isViewed ? undefined : round.status === 'SOLVED' ? 'text-hit' : 'text-accent'}>
                     {STATUS_MARK[round.status]}
                   </span>
                 )}
