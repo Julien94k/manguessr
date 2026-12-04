@@ -38,7 +38,7 @@ partage du score.
 ## Stack technique
 
 **Back-end** : Java 21, Spring Boot 3, Spring Security (authentification JWT), Spring Data JPA /
-Hibernate, PostgreSQL 16, Bean Validation, cache applicatif, tâches planifiées et asynchrones.
+Hibernate, PostgreSQL 16, migrations Flyway, Bean Validation, cache applicatif, tâches planifiées et asynchrones.
 
 **Front-end** : React 18, TypeScript, Vite, Tailwind CSS, Zustand, React Router, Axios.
 
